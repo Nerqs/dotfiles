@@ -1,0 +1,115 @@
+@import "mocha.css";
+
+* {
+    color: @foreground;
+
+    border: none;
+    min-height: 30px;
+    font-family: "JetBrains Mono Nerd Font";
+    font-size: 16px;
+}
+
+window#waybar {
+    border-radius: 0;
+    background-color: @background;
+}
+
+tooltip {
+    padding: 2px;
+    background-color: @background;
+    border: 1px solid @base;
+    border-radius: 8px;
+}
+
+.modules-left {
+    margin-left: 8px;
+}
+
+.modules-right {
+    margin-right: 8px;
+}
+
+#workspaces button {
+    all: initial;
+    /* padding: 0 6px; */
+    padding: 0 1px;
+    margin: 0 1.5px;
+    min-width: 9px;
+    letter-spacing: -6px;
+}
+
+#workspaces button.empty {
+    opacity: 0.5;
+}
+
+#tray,
+#cpu,
+#memory,
+#battery,
+#network,
+#bluetooth,
+#pulseaudio,
+#custom-archy,
+#custom-power,
+#custom-notification,
+#custom-update {
+    background: transparent;
+    min-width: 12px;
+    margin: 0 7.5px;
+}
+
+#custom-expand-icon {
+    margin-right: 7px;
+}
+
+#custom-update {
+    font-size: 10px;
+}
+
+#clock {
+    margin-left: 8.75px;
+}
+
+/* Battery Status */
+#battery.warning {
+  color: @peach;
+}
+
+#battery.critical {
+  color: @red;
+}
+
+.hidden {
+    opacity: 0;
+}
+
+/* Tray Menu */
+#tray window decoration {
+    border-radius: 8px;
+}
+
+menu * {
+    min-height: 30px;
+}
+
+menu {
+    color: @foreground;
+    background: @background;
+    color: @foreground;
+    border: 1px solid @base;
+    border-radius: 8px;
+}
+
+menu check {
+    min-width: 15px;
+    min-height: 15px;
+}
+
+menu separator {
+    min-height: 0px;
+}
+
+menu menuitem:hover {
+    background: @base;
+    border-radius: 4px;
+}

@@ -1,0 +1,120 @@
+@import "mocha.css";
+
+* {
+	font-family: JetBrains Mono NL;
+	color: @text;
+}
+
+.title-button {
+	border-radius: 0.75em;
+	border: 2px solid @mauve;
+	background-color: @crust;
+}
+
+.blank-window {
+	background: transparent;
+}
+
+.notification-action,
+.control-center {
+	border-radius: 0.75em;
+	border: 2px solid @mauve;
+	background-color: @crust;
+}
+
+.notification-default-action,
+.notification-group {
+	background: @crust;
+}
+
+
+.notification {
+	box-shadow: 2px 2px 3px 0px rgba(0, 0, 0, 0.5);
+	border: 2px solid @mauve;
+	background-color: @crust;
+}
+
+.notification-content {
+	margin: 5px;
+	background-color: @crust;
+}
+
+.widget-dnd {
+	font-weight: bold;
+	margin: 1em;
+}
+
+.widget-dnd>switch {
+	border: 2px solid @mauve;
+	border-radius: 1rem;
+	background: alpha(black, 0.5);
+	padding: 1px;
+}
+
+.widget-dnd>switch slider {
+	border: 2px solid @mauve;
+	border-radius: 1rem;
+	background: rgb(15, 15, 15);
+	box-shadow: none;
+}
+
+.widget-mpris {
+	border-radius: 0.75em;
+	background: alpha(black, 0.5);
+	margin: 1em;
+}
+
+.widget-buttons-grid {
+	margin: 1em;
+	background: alpha(black, 0.5);
+}
+
+
+.control-center-clear-all {
+  color: @text;
+  background: @crust;
+  border: 2px solid @mauve;
+  border-radius: 5px;
+}
+
+.widget-buttons-grid>flowbox>flowboxchild>button {
+	box-shadow: none;
+	color: @text;
+	font-style: normal;
+	border: 1px solid alpha(@mauve, 0.3);
+	background: @crust;
+}
+
+.widget-buttons-grid>flowbox>flowboxchild>button:hover {
+	background: black;
+}
+
+.widget-buttons-grid {
+    font-size: x-large;
+    padding: 5px;
+    margin: 5px 10px 10px 10px;
+    border-radius: 5px;
+    background: @noti-bg-darker;
+}
+ 
+.widget-buttons-grid>flowbox>flowboxchild>button {
+    margin: 3px;
+    background: @cc-bg;
+    border-radius: 5px;
+    color: @text-color
+}
+ 
+.widget-buttons-grid>flowbox>flowboxchild>button:hover {
+    background: #d79921;
+    color: @cc-bg;
+}
+ 
+.widget-menubar>box>.menu-button-bar>button {
+    border: none;
+    background: transparent
+}
+ 
+.topbar-buttons>button {
+    border: none;
+    background: transparent
+}
