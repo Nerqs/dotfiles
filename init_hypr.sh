@@ -7,7 +7,7 @@
 # --- CONFIGURAÇÃO DO USUÁRIO ---
 # !!! IMPORTANTE !!!
 # Substitua a URL abaixo pela URL do seu repositório de dotfiles.
-DOTFILES_REPO="https://github.com/seu-usuario/seu-repositorio-dotfiles.git"
+DOTFILES_REPO="https://github.com/Nerqs/dotfiles.git"
 
 
 # --- CORES PARA O OUTPUT ---
