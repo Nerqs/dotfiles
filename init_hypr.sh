@@ -131,3 +131,26 @@ log "Configuração principal concluída!"
 warn "Ações manuais recomendadas:"
 warn "1. Se ainda não o fez, defina o Fish como shell padrão: chsh -s /usr/bin/fish"
 warn "2. Reinicie o sistema para que todas as alterações tenham efeito."
+
+
+# Editar depois
+read -p "Enter your Git username: " git_username
+read -p "Enter your Git email: " git_email
+git config --global user.name "$git_username"
+git config --global user.email "$git_email"
+
+# GENERATE SSH KEY AND COPY TO CLIPBOARD FOR GITHUB
+ssh-keygen -t rsa -C "$git_email"
+echo "Copying SSH key to clipboard. Please add it to your GitHub account."
+cat ~/.ssh/id_rsa.pub | wl-copy
+echo "Please add the copied SSH key to your GitHub account:"
+echo "Hold Ctrl (or Command) and click the link below to open it in your browser:"
+printf '\e]8;;https://github.com/settings/ssh/new\e\\https://github.com/settings/ssh/new\e]8;;\e\\n'
+
+# Wait for user to confirm they have added the SSH key or Escape to exit
+read -n 1 -s -r -p "Press any key to continue after adding the SSH key, or press Escape to exit..."
+if [[ $REPLY == $'\e' ]]; then
+    echo
+    echo "Exiting script."
+    exit 1
+fi
