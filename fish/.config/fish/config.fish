@@ -21,7 +21,18 @@ function y
 	rm -f -- "$tmp"
 end
 
+function ftrash-restore
+    trash-list | awk '{print $3}' | fzf -m --tac | xargs -I {} sh -c 'echo "0" | trash-restore "$1"' _ {}
+end
+
+function ftrash-delete
+    trash-list | awk '{print $3}' | fzf -m --tac | xargs -roI {} trash-rm {}
+end
+
 function fzfpass
+    # Configuração do tempo para limpar clipboard (em segundos)
+    set clipboard_timeout 10
+
     # Verificar se as dependências estão instaladas
     if not command -v fzf >/dev/null
         echo "Erro: fzf não está instalado"
@@ -43,25 +54,76 @@ function fzfpass
         return 1
     end
 
-    # Selecionar banco de dados
-    set db_path (fd ".kdbx\$" $HOME | fzf --prompt="Selecione o banco de dados: ")
-
-    if test -z "$db_path"
-        echo "Nenhum banco selecionado"
+    # Buscar bancos de dados disponíveis
+    set db_files (fd ".kdbx\$" $HOME)
+    
+    if test (count $db_files) -eq 0
+        echo "Nenhum banco de dados .kdbx encontrado"
         return 1
+    else if test (count $db_files) -eq 1
+        # Se há apenas um banco, usar automaticamente
+        set db_path $db_files[1]
+        echo "Usando banco de dados: $db_path"
+    else
+        # Se há múltiplos bancos, permitir seleção
+        set db_path (printf "%s\n" $db_files | fzf --prompt="Selecione o banco de dados: ")
+        
+        if test -z "$db_path"
+            echo "Nenhum banco selecionado"
+            return 1
+        end
     end
 
     # Ler senha
     read -s -P "Digite a senha para KeePassXC: " keepasswd
 
-    # Selecionar entrada e copiar senha
-    printf "%s\n" "$keepasswd" | keepassxc-cli ls -q "$db_path" | fzf --multi --reverse --preview="echo {}" --preview-window=down,3,wrap | \
-    while read -l entry
-        printf "%s\n" "$keepasswd" | keepassxc-cli show -q "$db_path" "$entry" -a Password | tr -d '\n' | wl-copy
-        echo "Senha copiada para clipboard: $entry"
+    # Listar entradas e permitir seleção
+    set entries (printf "%s\n" "$keepasswd" | keepassxc-cli ls -q "$db_path")
+    
+    if test $status -ne 0
+        echo "Erro ao acessar o banco de dados"
+        return 1
+    end
+
+    set selected_entry (printf "%s\n" $entries | fzf --multi --reverse --preview="echo {}" --preview-window=down,3,wrap)
+    
+    # Verificar se uma entrada foi selecionada (se o usuário não cancelou)
+    if test -z "$selected_entry"
+        echo "Nenhuma entrada selecionada"
+        return 1
+    end
+
+    # Copiar senha da entrada selecionada
+    set -l password (printf "%s\n" "$keepasswd" | keepassxc-cli show -q "$db_path" "$selected_entry" -a Password | tr -d '\n')
+
+    # Verificar se a senha foi obtida com sucesso
+    if test $status -ne 0 -o -z "$password"
+        echo "Erro ao obter a senha"
+        return 1
+    end
+
+    # Copiar para clipboard
+    echo -n "$password" | wl-copy
+    
+    if test $status -eq 0
+        echo "Senha copiada para clipboard: $selected_entry"
+        echo "Clipboard será limpo em $clipboard_timeout segundos..."
+
+        # Limpar clipboard após o timeout (em background)
+        nohup sh -c "
+            sleep $clipboard_timeout
+            echo '' | wl-copy
+            if command -v cliphist >/dev/null; then
+                cliphist delete-query '$password'
+            fi
+            set -e password
+        " >/dev/null 2>&1 &
+        disown
+    else
+        echo "Erro ao copiar senha"
+        return 1
     end
 end
-
 
 # Interactive shell initialisation
 if status is-interactive

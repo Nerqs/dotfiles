@@ -155,6 +155,12 @@ keymap = [
 	# Help
 	{ on = "~",    run = "help", desc = "Open help" },
 	{ on = "<F1>", run = "help", desc = "Open help" },
+
+	#lixeira
+	{ on = [ "<C-t>", "l" ], run = 'shell "kitty --class fzf-popup -e sh -c \"trash-list | fzf --tac\""', desc = "Listar itens da lixeira" },
+	{ on = [ "<C-t>", "d" ], run = 'shell "kitty --class fzf-popup -e fish -c \"ftrash-delete\""', desc = "Deletar item(ns) da lixeira" },
+	{ on = [ "<C-t>", "r" ], run = 'shell "kitty --class fzf-popup -e fish -c \"ftrash-restore\""', desc = "Restaurar item(ns) da lixeira" },
+	{ on = [ "<C-t>", "e" ], run = 'shell "kitty --class fzf-popup -e sh -c \"trash-empty; echo Lixeira esvaziada!; read -p \"Pressione Enter para fechar...\"\""', desc = "Esvaziar toda a lixeira" },
 ]
 
 [tasks]
@@ -364,11 +370,6 @@ keymap = [
 	# Filtering
 	{ on = "f", run = "filter", desc = "Filter help items" },
 ]
-
-[[mgr.prepend_keymap]]
-on = "<C-i>"
-run = "shell 'clear; exiftool \"$1\"; echo; echo \"Pressione Enter para continuar...\"; read' --block"
-desc = "Exibe informações do arquivo"
 
 [[mgr.prepend_keymap]]
 on   = "<C-o>"

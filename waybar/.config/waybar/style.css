@@ -35,7 +35,7 @@ tooltip {
     padding: 0 1px;
     margin: 0 1.5px;
     min-width: 9px;
-    letter-spacing: -6px;
+    letter-spacing: -8px;
 }
 
 #workspaces button.empty {
@@ -51,19 +51,25 @@ tooltip {
 #pulseaudio,
 #custom-archy,
 #custom-power,
-#custom-notification,
 #custom-update {
     background: transparent;
     min-width: 12px;
     margin: 0 7.5px;
 }
 
+#custom-notification {
+    background: transparent;
+    min-width: 12px;
+    margin-left: 10px;
+}
+
 #custom-expand-icon {
-    margin-right: 7px;
+    /* margin-right: 0px; */
 }
 
 #custom-update {
-    font-size: 10px;
+    font-size: 16px;
+    margin-left: 10px;
 }
 
 #clock {

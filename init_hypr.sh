@@ -52,7 +52,7 @@ fi
 
 # --- INSTALAÇÃO DE PACOTES (Pacman e AUR) ---
 log "Instalando todos os pacotes de dependência..."
-# 'hyprland' foi removido desta lista conforme solicitado.
+
 PACKAGES=(
     # --- Ambiente Gráfico e Utilitários ---
     "waybar"
@@ -64,6 +64,7 @@ PACKAGES=(
     "networkmanager"
     "stow"           # Gerenciador de dotfiles
     "xdg-desktop-portal-hyprland" # Portal ainda é necessário para Hyprland
+    "waypaper"
 
     "fcitx5" "fcitx5-gtk" "fcitx5-qt" "fcitx5-configtool" # Método de input
 
@@ -78,6 +79,9 @@ PACKAGES=(
 
     # --- Navegadores e Outros ---
     "google-chrome"
+
+    # --- Utilitários ---
+    "gnome-calculator" "gnome-calendar"
 )
 
 yay -S --needed --noconfirm ${PACKAGES[@]}
